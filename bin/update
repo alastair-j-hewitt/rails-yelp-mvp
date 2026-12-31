@@ -14,11 +14,8 @@ chdir APP_ROOT do
   # Add necessary update steps to this file.
 
   puts '== Installing dependencies =='
-  system! 'gem install bundler --conservative'
+  system! 'gem install bundler -v 2.5.22 --conservative'
   system('bundle check') || system!('bundle install')
-
-  # Install JavaScript dependencies if using Yarn
-  # system('bin/yarn')
 
   puts "\n== Updating database =="
   system! 'bin/rails db:migrate'
