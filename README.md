@@ -1,24 +1,27 @@
-# README
+# Restaurant reviews
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Use Ruby 3.3.14, Bundler 2.5.22 and SQLite. Install Node.js for the Sprockets asset pipeline. Bundler supplies Bootstrap styles and Font Awesome.
 
-Things you may want to cover:
+## Local setup
 
-* Ruby version
+Run the following in a fresh local checkout. The seed task adds sample restaurants.
 
-* System dependencies
+```sh
+bundle install
+bin/rails db:prepare
+bin/rails server
+```
 
-* Configuration
+Visit [/restaurants](http://localhost:3000/restaurants) to view the list.
 
-* Database creation
+## Verification
 
-* Database initialization
+```sh
+RAILS_ENV=test bin/rails db:prepare
+bin/rails test
+RAILS_ENV=production SECRET_KEY_BASE_DUMMY=1 bin/rails assets:precompile
+```
 
-* How to run the test suite
+The included tests exercise the restaurant list and detail pages, review associations and asset serving. The original RSpec exercise lives in the separate `spec` submodule. With access to that repository, run `git submodule update --init spec` and `bundle exec rspec`.
 
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+The application retains its Rails 5.2 configuration defaults on Rails 8.1. Use a real secret key for production. The temporary key above is only for the local asset build.
